@@ -2,3 +2,11 @@ node_modules/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Large photo imports are optimized into committed WebP variants.
+Images/*.JPEG
+Images/*.JPG
+Images/*.jpg
+Images/*.jpeg
+Images/*.HEIC
+Images/*.heic

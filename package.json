@@ -1,1 +1,16 @@
-{"name":"willowgrove","private":true,"scripts":{"build":"node src/build.mjs","start":"npx serve dist -l 4173"}}
+{
+  "name": "willowgrove",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "sermons": "node scripts/fetch-sermons.mjs",
+    "test": "node --test",
+    "images:pastor": "node scripts/optimize-pastor.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "type": "module"
+}

@@ -4,5 +4,23 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "functions": {
+    "api/sermons.mjs": {
+      "maxDuration": 20,
+      "includeFiles": "data/sermons.json"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/leadership/",
+      "destination": "/about/#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/visit/",
+      "destination": "/contact/",
+      "permanent": true
+    }
+  ]
 }

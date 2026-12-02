@@ -1,13 +1,20 @@
 // Static site builder: node src/build.mjs  ->  dist/
-import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { serviceCard } from './assets/js/sermons.js';
+import { CHANNEL_URL } from '../lib/youtube.mjs';
+import { ministries, leaders, photoDescriptions } from './ministries.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+
+// Re-enable after replacing the sample calendar with confirmed upcoming events.
+const EVENTS_ENABLED = false;
 
 const SITE = {
   name: 'Willow Grove SDA Church',
@@ -17,6 +24,7 @@ const SITE = {
   street: '1576 Fairview Ave',
   city: 'Willow Grove, PA 19090',
   give: 'https://adventistgiving.org/donate/ANB4LG',
+  facebook: 'https://www.facebook.com/100069126146154/about/',
   map: 'https://www.google.com/maps/search/?api=1&query=1576+Fairview+Ave+Willow+Grove+PA+19090',
 };
 
@@ -40,7 +48,6 @@ const img = (id, alt, w, h, o = {}) => {
 const I = {
   chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
   car: '<path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16M4 16h16v3H4zM7.5 19v1.5M16.5 19v1.5"/><circle cx="8" cy="16" r=".6" fill="currentColor"/><circle cx="16" cy="16" r=".6" fill="currentColor"/>',
   shirt: '<path d="M8 4l-5 3 2.5 4L8 10v10h8V10l2.5 1L21 7l-5-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/>',
   church: '<path d="M12 3v4M10 5h4M12 7l6 4v9H6v-9zM10 20v-4h4v4"/>',
@@ -58,37 +65,47 @@ const I = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
   fb: '<path d="M14 8h3V4.5h-3A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h3L16.5 11H13V9a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"/>',
-  ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8" fill="currentColor"/>',
   yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>',
 };
 const ico = (n, c = '') => `<svg ${c ? `class="${c}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const arrow = ico('arrow');
 
 const NAV = [
-  ['/visit/', 'Plan a Visit'], ['/about/', 'About'], ['/ministries/', 'Ministries'],
-  ['/events/', 'Events'], ['/watch/', 'Watch'], ['/give/', 'Give'], ['/contact/', 'Contact'],
+  ['/about/', 'About'], ['/ministries/', 'Ministries'],
+  ...(EVENTS_ENABLED ? [['/events/', 'Events']] : []), ['/watch/', 'Watch'], ['/give/', 'Give'], ['/contact/', 'Contact'],
 ];
 
-const logo = () => `<a class="logo" href="/"><span class="logo-mark" role="img" aria-label="Willow Grove monogram"></span><span class="logo-text">Willow Grove<small>SDA Church</small></span></a>`;
+const photos = JSON.parse(readFileSync(join(root, 'src/assets/img/young-adults/manifest.json'), 'utf8'));
+const localImg = (photo, { eager = false, cls = '', sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 960px) 46vw, 380px' } = {}) => {
+  const full = photo.variants.at(-1);
+  const alt = photoDescriptions[photo.id]?.[0] || 'Young Adult Ministry members spending time together';
+  return `<img src="${photo.variants[1].src}" srcset="${photo.variants.map(v => `${v.src} ${v.width}w`).join(', ')}" sizes="${sizes}" width="${full.width}" height="${full.height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} class="${cls}">`;
+};
+const galleries = { 'young-adults': photos };
+const youngAdultCover = () => localImg(photos.find(p => p.id === '9ab7bfa6-f180-42b4-8475-e549d67e7c6d'));
+const portrait = () => `<div class="portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 320 320" fill="none"><circle cx="160" cy="109" r="49" fill="currentColor"/><path d="M46 300v-28c0-62 51-102 114-102s114 40 114 102v28" fill="currentColor"/></svg><img src="/assets/img/logo.webp" alt="" width="800" height="534" loading="lazy"></div>`;
+const pastorPortrait = () => `<div class="pastor-portrait"><img src="/assets/img/pastor-marleena-640.webp" srcset="/assets/img/pastor-marleena-320.webp 320w, /assets/img/pastor-marleena-640.webp 640w, /assets/img/pastor-marleena-960.webp 960w" sizes="(max-width: 820px) 80vw, 420px" width="960" height="960" alt="Pastor Marleena" loading="lazy" decoding="async"></div>`;
+const leaderCards = () => leaders.filter(leader => leader.name !== 'Pastor Marleena').map(({ name, role, ministry }, i) => `<figure class="lead-card rv" style="--d:${i * .03}s">${portrait()}<figcaption><b>${name}</b><span>${role}</span>${ministry ? `<a href="/ministries/${ministry}/">Explore ministry <span class="sr">led by ${name}</span> →</a>` : ''}</figcaption></figure>`).join('');
+
+const logo = () => `<a class="logo" href="/" aria-label="Willow Grove SDA Church home"><img class="logo-full" src="/assets/img/logo.webp" width="800" height="534" alt="Willow Grove SDA Church"></a>`;
 const header = cur => `
 <a class="skip" href="#main">Skip to content</a>
-<div class="top-bar"><div class="wrap"><span class="ib">${ico('info')}<span><b>New here?</b> You’re welcome here. <span class="long">Plan your visit, find service times, and more.</span></span></span><a href="/visit/">Plan your visit <span class="arr">→</span></a></div></div>
 <header class="site-header"><div class="wrap nav">
   ${logo()}
-  <ul class="nav-list" id="nav">${NAV.map(([h, t]) => `<li><a class="nl" href="${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>
-  <div class="nav-tools"><a class="icon-btn" href="/contact/" aria-label="Contact and search">${ico('search')}</a>
+  <ul class="nav-list" id="nav">${NAV.map(([h, t]) => `<li><a class="nl" href="${h}"${(cur === h || (h === '/ministries/' && cur.startsWith(h))) ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>
+  <div class="nav-tools">
   <button class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div></header>`;
 
 const footer = () => `
 <footer class="site-footer"><div class="wrap">
-  <div class="foot-top">${logo()}<div class="social"><a href="#" aria-label="Facebook">${ico('fb')}</a><a href="#" aria-label="YouTube">${ico('yt')}</a><a href="#" aria-label="Instagram">${ico('ig')}</a></div></div>
+  <div class="foot-top">${logo()}<div class="social"><a href="${SITE.facebook}" aria-label="Facebook">${ico('fb')}</a><a href="${CHANNEL_URL}" aria-label="YouTube">${ico('yt')}</a></div></div>
   <div class="foot-info">
     <div class="it">${ico('pin')}<div><b>${SITE.street}</b>${SITE.city}</div></div>
-    <div class="it">${ico('cal')}<div><b>Saturdays at 11:00 AM</b>Worship Service</div></div>
+    <div class="it">${ico('cal')}<div><b>Saturdays</b>Sabbath School · 9:30 AM<br>Divine Worship · 11:15 AM</div></div>
     <div class="it">${ico('phone')}<div><b>${SITE.phone}</b>Call or Text Us</div></div>
   </div>
-  <nav class="foot-links" aria-label="Footer"><a href="/about/">About</a><a href="/ministries/">Ministries</a><a href="/events/">Events</a><a href="/watch/">Watch</a><a href="${SITE.give}" rel="noopener">Give</a><a href="/contact/">Contact</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="/about/">About</a><a href="/ministries/">Ministries</a>${EVENTS_ENABLED ? '<a href="/events/">Events</a>' : ''}<a href="/watch/">Watch</a><a href="${SITE.give}" target="_blank" rel="noopener noreferrer">Give<span class="sr"> (opens in a new tab)</span></a><a href="/contact/">Contact</a></nav>
   <div class="legal">© ${new Date().getFullYear()} ${SITE.name}. A congregation of the worldwide Seventh-day Adventist Church.</div>
 </div></footer>`;
 
@@ -97,8 +114,8 @@ const footerDark = () => `
   <div class="fd-grid">
     <div>${logo()}</div>
     <div><b>Visit</b><p>${SITE.street}<br>${SITE.city}<br><a href="tel:${SITE.tel}">${SITE.phone}</a></p></div>
-    <div><b>Worship</b><p>Saturdays<br>Divine Worship 11:00 AM</p></div>
-    <div><b>Follow Us</b><div class="social"><a href="#" aria-label="Facebook">${ico('fb')}</a><a href="#" aria-label="Instagram">${ico('ig')}</a><a href="#" aria-label="YouTube">${ico('yt')}</a></div></div>
+    <div><b>Worship</b><p>Saturdays<br>Sabbath School · 9:30 AM<br>Divine Worship · 11:15 AM</p></div>
+    <div><b>Follow Us</b><div class="social"><a href="${SITE.facebook}" aria-label="Facebook">${ico('fb')}</a><a href="${CHANNEL_URL}" aria-label="YouTube">${ico('yt')}</a></div></div>
   </div>
   <div class="legal">© ${new Date().getFullYear()} ${SITE.name}. A congregation of the worldwide Seventh-day Adventist Church. <span><a href="/about/">About</a> · <a href="/contact/">Contact</a></span></div>
 </div></footer>`;
@@ -106,7 +123,7 @@ const footerDark = () => `
 const ld = (extra = {}) => JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Church', name: SITE.name, url: SITE.url, telephone: SITE.tel,
   address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Willow Grove', addressRegion: 'PA', postalCode: '19090', addressCountry: 'US' },
-  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '11:00', closes: '12:45' }],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:30' }],
   parentOrganization: { '@type': 'Organization', name: 'Seventh-day Adventist Church' }, ...extra,
 });
 
@@ -119,7 +136,7 @@ const layout = ({ path, title, desc, body, plain }) => `<!doctype html>
 <title>${title}</title><meta name="description" content="${desc}">
 <meta name="theme-color" content="#1E4FD8"><link rel="canonical" href="${SITE.url}${path}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${U(P.worship, 1200)}">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -133,10 +150,10 @@ ${path === '/' ? footer() : footerDark()}
 
 const cta = (h = 'Your seat is saved.', p = 'No dress code, no pressure, no perfect résumé. Just show up as you are — we’ll save you a seat and a smile.') => `
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-band rv"><h2>${h}</h2><p>${p}</p>
-<div class="cta-row"><a class="btn btn--white" href="/visit/">Plan Your Visit ${arrow}</a><a class="btn btn--ghost" href="/watch/">Watch Online</a></div></div></div></section>`;
+<div class="cta-row"><a class="btn btn--white" href="/contact/">Service Times &amp; Directions ${arrow}</a><a class="btn btn--ghost" href="/watch/">Watch Online</a></div></div></div></section>`;
 
 const faqs = [
-  ['What time does worship start?', 'Worship is Saturdays at 11:00 AM. Arriving 10–15 minutes early gives you time to park, grab a seat, and meet a few people.'],
+  ['What time does worship start?', 'Worship is Saturdays at 11:15 AM. Arriving 10–15 minutes early gives you time to park, grab a seat, and meet a few people.'],
   ['What should I wear?', 'Whatever you’re comfortable in. You’ll see everything from jeans and sneakers to suits and dresses. Come as you are.'],
   ['Where do I park and where do I go?', `We’re at ${SITE.street}, ${SITE.city}. Free on-site parking is available — look for a greeter at the main entrance and they’ll point you in the right direction.`],
   ['Why Saturday?', 'Seventh-day Adventists observe the Sabbath — from Friday sunset to Saturday sunset — as a weekly gift of rest, worship, and community, just as described in the Bible. You can read more on our About page.'],
@@ -147,26 +164,20 @@ const faqs = [
 const faqHtml = `<div class="faq rv">${faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}</div>`;
 
 /* ---------------- HOME ---------------- */
-const mini = [
-  ['feeding', 'Feeding Ministry', 'Sharing food, hope, and Christ’s love.', P.serve, 'Volunteers sorting food for neighbors'],
-  ['prison', 'Prison Ministry', 'Bringing encouragement and God’s Word.', P.hands, 'Hands gathered around a table in prayer'],
-  ['pathfinders', 'Pathfinders', 'Building faithful leaders for tomorrow.', P.kids, 'Young people on an outing together'],
-  ['sabbath-school', 'Sabbath School', 'Studying God’s Word together.', P.study, 'Friends studying together'],
-  ['young-adults', 'Young Adults', 'Real faith. Real community. A greater purpose.', P.friends, 'Young adults together at sunset'],
-];
+const mini = ministries;
 page('/', {
   title: 'Willow Grove SDA Church — Come Worship. Grow in Christ.',
-  desc: 'Worship with us Saturdays at 11:00 AM at 1576 Fairview Ave, Willow Grove, PA. A Christ-centered, Bible-based Seventh-day Adventist church family.',
+  desc: 'Join Sabbath School Saturdays at 9:30 AM and Divine Worship at 11:15 AM at 1576 Fairview Ave, Willow Grove, PA. A Christ-centered, Bible-based Seventh-day Adventist church family.',
   plain: false,
   body: `
-<section class="hero"><div class="hero-bg">${img(P.worship, 'A worshipper lifting a hand in prayer during a church service', 1800, 1000, { eager: true })}</div>
+<section class="hero"><div class="hero-bg"><img src="/assets/img/church-exterior-596.webp" srcset="/assets/img/church-exterior-400.webp 400w, /assets/img/church-exterior-596.webp 596w" sizes="100vw" alt="The brick facade and entrance of Willow Grove SDA Church" width="596" height="335" fetchpriority="high"></div>
 <div class="wrap hero-inner"><h1>Come worship.<br>Grow in Christ.</h1>
   <p class="verse-line">“But grow in the grace and knowledge of our Lord and Savior Jesus Christ…”<small>2 Peter 3:18 (NKJV)</small></p>
-  <div class="cta-row"><a class="btn" href="/visit/">Plan Your Visit ${arrow}</a><a class="btn btn--ghost" href="/watch/">Watch Online ${ico('play')}</a></div>
+  <div class="cta-row"><a class="btn" href="/contact/">Service Times &amp; Directions ${arrow}</a><a class="btn btn--ghost" href="/watch/">Watch Online ${ico('play')}</a></div>
 </div></section>
 
 <section class="info-bar" aria-label="Service details"><div class="wrap">
-  <div class="it">${ico('cal')}<div><b>Saturdays at 11:00 AM</b><span>Worship Service</span></div></div>
+  <div class="it">${ico('cal')}<div><b>Saturdays</b><span>Sabbath School · 9:30 AM<br>Divine Worship · 11:15 AM</span></div></div>
   <a class="it" href="${SITE.map}" rel="noopener">${ico('pin')}<div><b>${SITE.street}<br>${SITE.city}</b></div></a>
   <a class="it" href="tel:${SITE.tel}">${ico('phone')}<div><b>${SITE.phone}</b><span>Call or Text Us</span></div></a>
 </div></section>
@@ -174,8 +185,8 @@ page('/', {
 <section class="sec tint start"><div class="wrap">
   <h2 class="rv">New here? Start here.</h2>
   <div class="grid g3">
-    <a class="scard rv" href="/visit/"><div class="ph">${img(P.greet, 'Two people greeting each other warmly', 640, 360)}</div><div class="bd"><span class="ic">${ico('users')}</span><div><b>Plan your visit</b><p>Everything you need to know before you arrive.</p></div><span class="go">${arrow}</span></div></a>
-    <a class="scard rv" style="--d:.08s" href="/visit/#expect"><div class="ph">${img(P.pews, 'Rows of wooden pews in a church sanctuary', 640, 360)}</div><div class="bd"><span class="ic">${ico('book')}</span><div><b>What to expect</b><p>A friendly, Christ-centered worship experience.</p></div><span class="go">${arrow}</span></div></a>
+    <a class="scard rv" href="/contact/"><div class="ph">${img(P.greet, 'Two people greeting each other warmly', 640, 360)}</div><div class="bd"><span class="ic">${ico('users')}</span><div><b>Service times &amp; directions</b><p>Everything you need to know before you arrive.</p></div><span class="go">${arrow}</span></div></a>
+    <a class="scard rv" style="--d:.08s" href="/#expect"><div class="ph">${img(P.pews, 'Rows of wooden pews in a church sanctuary', 640, 360)}</div><div class="bd"><span class="ic">${ico('book')}</span><div><b>What to expect</b><p>A friendly, Christ-centered worship experience.</p></div><span class="go">${arrow}</span></div></a>
     <a class="scard rv" style="--d:.16s" href="/contact/"><div class="ph">${img(P.smile, 'A smiling woman, ready to answer your questions', 640, 360)}</div><div class="bd"><span class="ic">${ico('chat')}</span><div><b>Ask a question</b><p>We’re here to help. Get in touch any time.</p></div><span class="go">${arrow}</span></div></a>
   </div>
 </div></section>
@@ -188,24 +199,24 @@ page('/', {
   ${img(P.talk, 'Friends talking and laughing together', 700, 480)}
 </section>
 
-<section class="word" aria-labelledby="word-h">${img(P.bible, 'An open Bible', 1800, 700)}
+<section class="word word-home" aria-labelledby="word-h">${img(P.bible, 'An open Bible', 1800, 700)}
   <div class="wrap rv"><h2 id="word-h">The Word that leads, comforts, and transforms.</h2>
     <blockquote>“Your word is a lamp to my feet and a light to my path.”<cite>Psalm 119:105 (NKJV)</cite></blockquote>
     <a class="btn btn--gold" href="/watch/">Watch the latest sermon ${arrow}</a></div></section>
 
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><div><h2>Ministries</h2><p>Discover meaningful ways to serve, grow, and make a difference.</p></div><a class="link-arrow" href="/ministries/">View all ministries ${arrow}</a></div>
-  <div class="mgrid">${mini.map(([id, t, d, im, alt], i) => `<a class="mcard rv" style="--d:${i * .05}s" href="/ministries/#${id}">${img(im, alt, 480, 360)}<div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div>
+  <div class="mgrid">${mini.map(m => `<a class="mcard rv" href="/ministries/${m.id}/">${m.id === 'young-adults' ? youngAdultCover() : img(m.image, m.alt, 480, 360)}<div><b>${m.title}</b><span>${m.summary}</span></div></a>`).join('')}</div>
 </div></section>
 
 <section class="sec tint" id="expect"><div class="wrap visit-grid">
-  <div class="vcard rv"><div class="tx"><h2 style="font-size:1.6rem">What to expect in your first visit</h2><p>We want you to feel at home from the moment you arrive. Our worship is simple, Scripture-centered, and full of gratitude. Come as you are, and bring your questions.</p><a class="link-arrow" href="/visit/">Plan your visit ${arrow}</a></div>${img(P.greet, 'Two people greeting each other warmly', 640, 480)}</div>
-  <div class="faq-box rv" style="--d:.08s"><h3>Before you arrive <a class="link-arrow" href="/visit/#faq">View all FAQs ${arrow}</a></h3>
-    <div class="faq">${[['Is there parking available?', `Yes — free on-site parking at ${SITE.street}. A greeter at the main entrance will point you the right way.`], ['What should I wear?', 'Whatever you’re comfortable in. You’ll see everything from jeans to suits. Come as you are.'], ['Are children and youth welcome?', 'Absolutely. Ask a greeter about children’s programs and Pathfinders for ages 10–15.'], ['How long is the service?', 'Sabbath School is followed by worship at 11:00 AM. Plan on about two hours in total.']].map(([q, a]) => `<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}</div></div>
+  <div class="vcard rv"><div class="tx"><h2 style="font-size:1.6rem">What to expect in your first visit</h2><p>We want you to feel at home from the moment you arrive. Our worship is simple, Scripture-centered, and full of gratitude. Come as you are, and bring your questions.</p><a class="link-arrow" href="/contact/">Service times &amp; directions ${arrow}</a></div>${img(P.greet, 'Two people greeting each other warmly', 640, 480)}</div>
+  <div class="faq-box rv" style="--d:.08s"><h3>Before you arrive <a class="link-arrow" href="/#expect">Common questions ${arrow}</a></h3>
+    <div class="faq">${[['Is there parking available?', `Yes — free on-site parking at ${SITE.street}. A greeter at the main entrance will point you the right way.`], ['What should I wear?', 'Whatever you’re comfortable in. You’ll see everything from jeans to suits. Come as you are.'], ['Are children and youth welcome?', 'Absolutely. Ask a greeter about children’s programs and Pathfinders for ages 10–15.'], ['What time are the services?', 'Sabbath School begins Saturdays at 9:30 AM, followed by Divine Worship at 11:15 AM.']].map(([q, a]) => `<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}</div></div>
 </div></section>
 
 <section class="give"><div class="wrap"><div class="rv"><span class="eyebrow">Give with purpose</span><h2>Support a church that makes a difference.</h2>
-  <p>Your generous giving helps us worship, serve, and share the hope of God’s Word in our community and beyond.</p><a class="btn" href="${SITE.give}" rel="noopener">Give Online ${arrow}</a></div>
+  <p>Your generous giving helps us worship, serve, and share the hope of God’s Word in our community and beyond.</p><a class="btn" href="${SITE.give}" target="_blank" rel="noopener noreferrer">Give Online<span class="sr"> (opens in a new tab)</span> ${arrow}</a></div>
   <div class="seed" aria-hidden="true">${ico('heart')}</div></div></section>
 
 <section class="close" aria-labelledby="close-h">${img(P.talk, 'Friends talking and laughing together', 1800, 600)}
@@ -215,46 +226,6 @@ page('/', {
 /* ---------------- INNER PAGES (match ChatGPT mockups) ---------------- */
 const hero2 = (title, sub, im, alt) => `
 <section class="pg-hero">${img(im, alt, 1800, 600, { eager: true })}<div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>`;
-const infoBar = () => `
-<section class="info-bar" aria-label="Service details"><div class="wrap">
-  <div class="it">${ico('cal')}<div><b>Saturdays at 11:00 AM</b><span>Worship Service</span></div></div>
-  <a class="it" href="${SITE.map}" rel="noopener">${ico('pin')}<div><b>${SITE.street}<br>${SITE.city}</b></div></a>
-  <a class="it" href="tel:${SITE.tel}">${ico('phone')}<div><b>${SITE.phone}</b><span>Call or Text Us</span></div></a>
-</div></section>`;
-const faqs2 = [
-  ['What time is the service?', 'Worship begins Saturdays at 11:00 AM. Arriving 10–15 minutes early gives you time to park, find a seat, and meet a few people.'],
-  ['Where should I park?', `Free on-site parking is available at ${SITE.street}. A greeter at the main entrance will point you the right way.`],
-  ['What about my children?', 'Children and youth are warmly welcome. Ask a greeter about children’s programs, and about Pathfinders for ages 10–15.'],
-  ['Do I need to be a Seventh-day Adventist to attend?', 'Not at all. Whether you are a lifelong believer, curious, or still asking questions, you are welcome here.'],
-  ['Is there wheelchair accessibility?', 'Please call us at ' + SITE.phone + ' and we will gladly help make your visit comfortable.'],
-];
-const faqList = list => `<div class="faq">${list.map(([q, a]) => `<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}</div>`;
-
-/* VISIT */
-page('/visit/', {
-  title: 'Plan a Visit — Willow Grove SDA Church',
-  desc: 'Everything you need for your first visit: service time, location, parking, what to wear, and what to expect at Willow Grove SDA Church.',
-  body: `${hero2('Plan a Visit', 'You’re always welcome here.', P.greet, 'Two people greeting each other warmly')}${infoBar()}
-<section class="sec" id="expect"><div class="wrap">
-  <h2 class="rv">What to Expect</h2><p class="lead rv">A warm and friendly, Christ-centered worship, practical teaching from God’s Word, and a community that cares.</p>
-  <div class="steps" style="margin-top:2.5rem">
-    <div class="step rv"><h3>Arrive</h3><p>Friendly greeters will meet you at the door.</p></div>
-    <div class="step rv" style="--d:.06s"><h3>Worship</h3><p>Music, prayer, and a Bible-based message.</p></div>
-    <div class="step rv" style="--d:.12s"><h3>Learn</h3><p>Relevant, Christ-centered teaching.</p></div>
-    <div class="step rv" style="--d:.18s"><h3>Connect</h3><p>Meet new people and get involved.</p></div>
-  </div>
-  <div class="grid g3" style="margin-top:3rem">
-    <div class="card rv"><span class="ic">${ico('car')}</span><h3>Parking</h3><p>Free parking is available on site, with accessible parking near the entrance.</p></div>
-    <div class="card rv" style="--d:.06s"><span class="ic">${ico('shirt')}</span><h3>What to Wear</h3><p>Come as you are. You’ll see a range from casual to business attire.</p></div>
-    <div class="card rv" style="--d:.12s"><span class="ic">${ico('users')}</span><h3>Kids &amp; Families</h3><p>Sabbath School classes are available for children and youth.</p></div>
-  </div>
-</div></section>
-<section class="sec tint" id="faq"><div class="wrap faq-split">
-  <div class="rv"><h2>Frequently Asked Questions</h2>${faqList(faqs2)}</div>
-  <div class="rv" style="--d:.1s">${img(P.talk, 'Friends talking and laughing together', 700, 760, { cls: 'pic tall' })}</div>
-</div></section>`,
-});
-
 /* ABOUT */
 const beliefs = [
   ['Holy Scriptures', 'The Bible is God’s inspired Word and the standard for faith and life.'], ['Trinity', 'One God: Father, Son, and Holy Spirit.'], ['God the Father', 'Creator, source, and sustainer of all, full of love and justice.'],
@@ -267,44 +238,47 @@ const beliefs = [
   ['Christian Behavior', 'A life shaped by purity, health, and wise choices.'], ['Marriage & Family', 'A lifelong, loving union and the foundation of family.'], ['Christ’s Ministry in the Sanctuary', 'Jesus ministers on our behalf in heaven.'],
   ['Second Coming', 'Christ will return personally and visibly.'], ['Death & Resurrection', 'Death is a sleep until the resurrection at Christ’s return.'], ['Millennium & End of Sin', 'A thousand years of peace, then the final end of evil.'], ['New Earth', 'God will make all things new — no more pain or tears.'],
 ];
-const leaders = [[P.face1, 'Pastor Name', 'Senior Pastor'], [P.smile, 'Elder Name', 'Head Elder'], [P.leader, 'Member Name', 'Church Clerk'], [P.face2, 'Deaconess Name', 'Head Deaconess']];
 page('/about/', {
   title: 'About — Willow Grove SDA Church',
   desc: 'Who we are, what we believe, and the story of Willow Grove Seventh-day Adventist Church.',
   body: `${hero2('About Us', 'A church family growing together in faith, hope and love.', P.bible, 'An open Bible')}
-<section class="sec"><div class="wrap split rv"><div><h2>Who We Are</h2><p>Willow Grove Seventh-day Adventist Church is a community of believers in Willow Grove, Pennsylvania, devoted to following Jesus, sharing His love, and serving our neighbors.</p><p>We gather every Sabbath to worship, to study God’s Word, and to encourage one another — and everyone is welcome.</p><a class="btn" href="/visit/">Plan Your Visit ${arrow}</a></div>
+<section class="sec"><div class="wrap split rv"><div><h2>Who We Are</h2><p>Willow Grove Seventh-day Adventist Church is a community of believers in Willow Grove, Pennsylvania, devoted to following Jesus, sharing His love, and serving our neighbors.</p><p>We gather every Sabbath to worship, to study God’s Word, and to encourage one another — and everyone is welcome.</p><a class="btn" href="/contact/">Service Times &amp; Directions ${arrow}</a></div>
   ${img(P.talk, 'Church members smiling and talking together', 800, 520, { cls: 'pic' })}</div></section>
 <section class="sec tint" id="beliefs-intro"><div class="wrap split rv">${img(P.plant, 'A young plant growing in sunlight', 800, 520, { cls: 'pic' })}<div><h2>What We Believe</h2><p>We are part of the worldwide Seventh-day Adventist Church and hold the fundamental beliefs of the Adventist faith — grounded in Scripture, centered on Jesus, and lived out in everyday life.</p><a class="btn" href="#beliefs">Explore Our Beliefs ${arrow}</a></div></div></section>
 <section class="sec" id="history"><div class="wrap split rv"><div>${img(P.pews, 'The church sanctuary with wooden pews', 800, 520, { cls: 'pic' })}</div><div><h2>Our History</h2><p>For decades, God has been faithful to this church and our community. Our full story is being gathered — founding year, milestones, and the people who shaped Willow Grove SDA Church.</p><p class="muted-note">History timeline coming soon.</p></div></div></section>
-<section class="sec tint" id="leadership"><div class="wrap"><h2 class="rv">Our Leadership</h2>
-  <div class="grid g4 leaders">${leaders.map(([im, n, r], i) => `<figure class="lead-card rv" style="--d:${i * .05}s">${img(im, r + ' portrait (placeholder)', 360, 440)}<figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join('')}</div></div></section>
+<section class="sec tint" id="leadership"><div class="wrap"><div class="sec-head rv"><div><h2>Our Leadership</h2><p class="muted">Meet the people serving our church family. Portraits coming soon.</p></div></div>
+  <div class="pastor-feature rv">${pastorPortrait()}<div><span class="eyebrow">Our Pastor</span><h3>Pastor Marleena</h3><p class="pastor-role">Pastor &amp; Young Adult Ministry Leader</p><p>Meet Pastor Marleena, who also leads our Young Adult Ministry. Connect with our church family and discover opportunities to grow in faith and fellowship.</p><a class="btn" href="/ministries/young-adults/">Explore Young Adult Ministry ${arrow}</a></div></div>
+  <h3 class="team-heading">Our Ministry Leaders &amp; Church Clerk</h3><div class="grid g3 leaders">${leaderCards()}</div></div></section>
 <section class="sec" id="beliefs"><div class="wrap"><div class="rv"><span class="eyebrow">Fundamental beliefs</span><h2>28 Beliefs, in brief</h2></div>
   <div class="cols rv">${beliefs.map(([t, d], i) => `<div class="belief"><b>${String(i + 1).padStart(2, '0')}</b><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div></div></section>`,
 });
 
 /* MINISTRIES */
-const mcards = [
-  ['feeding', 'Feeding Ministry', 'Providing meals and hope to individuals and families in our community.', P.serve, 'Volunteers sorting food for neighbors'],
-  ['prison', 'Prison Ministry', 'Sharing God’s love and encouragement with those who are incarcerated.', P.hands, 'Hands gathered around a table in prayer'],
-  ['pathfinders', 'Pathfinders', 'Helping young people grow in Christ through outdoor activities, service, and leadership.', P.kids, 'Young people on an outing together'],
-  ['sabbath-school', 'Sabbath School', 'In-depth Bible study for all ages, every Sabbath morning.', P.study, 'Friends studying together'],
-];
 page('/ministries/', {
   title: 'Ministries — Willow Grove SDA Church',
-  desc: 'Feeding ministry, prison ministry, Pathfinders, Sabbath School, and young adults — find where you belong at Willow Grove SDA Church.',
+  desc: 'Community Service, AY, Pathfinders, Women’s Ministries, Sabbath School, and Young Adult Ministry at Willow Grove SDA Church.',
   body: `${hero2('Ministries', 'Serving Christ. Serving People.', P.serve, 'Volunteers serving the community')}
-<section class="sec"><div class="wrap">
-  <p class="lead center rv">Our ministries help us grow in Christ and make a practical difference in our church and community. There’s a place for you.</p>
-  <div class="grid g2 mlist">${mcards.map(([id, t, d, im, alt], i) => `<article class="mrow rv" id="${id}" style="--d:${(i % 2) * .06}s">${img(im, alt, 520, 360)}<div><h2>${t}</h2><p>${d}</p><a class="link-arrow" href="/contact/">Learn more<span class="sr"> about ${t}</span> ${arrow}</a></div></article>`).join('')}
-    <article class="mrow rv" id="young-adults">${img(P.friends, 'Young adults together at sunset', 520, 360)}<div><h2>Young Adults</h2><p>A community of young adults seeking to know Jesus, build authentic relationships, and make a difference.</p><a class="link-arrow" href="/contact/">Learn more<span class="sr"> about Young Adults</span> ${arrow}</a></div></article>
-    <blockquote class="quote-card rv" style="--d:.06s">“Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace.”<cite>1 Peter 4:10</cite></blockquote>
-  </div>
-</div></section>`,
+<section class="sec"><div class="wrap"><p class="lead center rv">Our ministries help us grow in Christ and make a practical difference in our church and community. There’s a place for you.</p>
+<div class="grid g2 mlist">${ministries.map(m => `<article class="mrow rv" id="${m.id}">${m.id === 'young-adults' ? youngAdultCover() : img(m.image, m.alt, 520, 360)}<div><h2>${m.title}</h2><p>${m.summary}</p><p class="ministry-leader">Led by ${m.leader}</p><a class="link-arrow" href="/ministries/${m.id}/">Explore ministry<span class="sr">: ${m.title}</span> ${arrow}</a></div></article>`).join('')}</div></div></section>`,
 });
+
+// Shared ministry detail template: galleries appear when a ministry has photos.
+const ministryGallery = (items = [], title) => items.length ? `
+<section class="sec tint" aria-labelledby="gallery-heading"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">Life together</span><h2 id="gallery-heading">Faith, friendship &amp; fellowship</h2><p class="muted">A glimpse into our ${title}. Select a photo to view it larger.</p></div><span class="tag">${items.length} moments together</span></div>
+<div class="ministry-gallery">${items.map((photo, index) => `<figure class="gallery-photo rv"><a href="${photo.variants.at(-1).src}">${localImg(photo, { sizes: [0, 1, 2, 4, 9, 10].includes(index % 11) ? '(max-width: 600px) calc(100vw - 40px), (max-width: 1240px) 50vw, 600px' : '(max-width: 600px) 50vw, (max-width: 1240px) 25vw, 300px' })}<span class="sr">View larger photo</span></a><figcaption>${photoDescriptions[photo.id]?.[1] || 'Moments from our Young Adult Ministry'}</figcaption></figure>`).join('')}</div></div></section>` : '';
+for (const m of ministries) {
+  page(`/ministries/${m.id}/`, {
+    title: `${m.title} — Willow Grove SDA Church`, desc: `${m.summary} Led by ${m.leader} at Willow Grove SDA Church.`,
+    body: `<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/ministries/">Ministries</a> / <span aria-current="page">${m.title}</span></nav><span class="eyebrow">Find your community</span><h1>${m.title}</h1><p class="lead">${m.summary}</p></div></section>
+<section class="sec"><div class="wrap ministry-intro"><div class="rv"><h2>${m.id === 'young-adults' ? 'A place to belong. A faith to share.' : 'Grow, connect, and serve.'}</h2><p class="lead">${m.description}</p><a class="btn" href="tel:${SITE.tel}">Call to Get Involved ${ico('phone')}</a><p class="muted-note ministry-contact">Ask about ${m.title}, upcoming gatherings, and how to join.</p></div><aside class="ministry-contact-card rv" aria-label="Ministry leader">${m.leader === 'Pastor Marleena' ? pastorPortrait() : portrait()}<div><span class="eyebrow">Meet your ministry leader</span><h2>${m.leader}</h2><p>${m.role}</p><a class="link-arrow" href="/about/#leadership">Meet our leadership ${arrow}</a></div></aside></div></section>
+${ministryGallery(galleries[m.gallery] || [], m.title)}
+<section class="sec"><div class="wrap ministry-next"><h2>There’s a place for you.</h2><p class="lead">Come worship with us, meet our church family, and discover where you can get involved.</p><div class="cta-row"><a class="btn" href="/contact/">Service Times &amp; Directions ${arrow}</a><a class="btn btn--outline" href="/ministries/">Explore All Ministries</a></div></div></section>`,
+  });
+}
 
 /* EVENTS — sample entries; replace with the real calendar */
 const upcoming = [['Nov', '7', 'Church Fellowship Lunch', 'After Divine Worship', 'Everyone is invited to a time of food and fellowship.'], ['Nov', '14', 'Community Food Distribution', 'Time to be confirmed', 'Helping local families with groceries and essentials.'], ['Nov', '21', 'Pathfinder Club Meeting', 'Time to be confirmed', 'For ages 10–15. Activities, service and more.'], ['Nov', '28', 'Young Adults Bible Study', 'Time to be confirmed', 'A time to study, connect, and grow together.']];
-page('/events/', {
+if (EVENTS_ENABLED) page('/events/', {
   title: 'Events — Willow Grove SDA Church',
   desc: 'Upcoming events and recurring gatherings at Willow Grove SDA Church.',
   body: `${hero2('Events', 'Worship. Learn. Serve. Belong.', P.band, 'A worship team leading singing')}
@@ -314,25 +288,25 @@ page('/events/', {
     <p><a class="btn" href="/contact/">Ask About Upcoming Events ${arrow}</a></p></div>
   <h2 id="recurring" style="margin-top:3.5rem">Recurring Gatherings</h2>
   <div class="grid g3" style="margin-top:1rem">
-    <div class="card"><span class="ic">${ico('book')}</span><h3>Sabbath School</h3><p>Saturdays · Morning</p></div>
-    <div class="card"><span class="ic">${ico('cal')}</span><h3>Divine Worship</h3><p>Saturdays · 11:00 AM</p></div>
+    <div class="card"><span class="ic">${ico('book')}</span><h3>Sabbath School</h3><p>Saturdays · 9:30 AM</p></div>
+    <div class="card"><span class="ic">${ico('cal')}</span><h3>Divine Worship</h3><p>Saturdays · 11:15 AM</p></div>
     <div class="card"><span class="ic">${ico('users')}</span><h3>Prayer Meeting</h3><p>Midweek · Time to be confirmed</p></div>
   </div>
 </div></section>`,
 });
 
 /* WATCH */
-const sermons = [[P.pulpit, 'Walking in Faith'], [P.light, 'Hope in Difficult Times'], [P.hands, 'A Life of Service']];
+const sermonFeed = JSON.parse(readFileSync(join(root, 'data/sermons.json'), 'utf8'));
+const latestService = sermonFeed.videos[0];
 page('/watch/', {
   title: 'Watch — Willow Grove SDA Church',
-  desc: 'Watch Willow Grove SDA Church services and recent sermons online.',
-  body: `${hero2('Watch', 'Be encouraged. Be equipped. Stay connected.', P.pews, 'The church sanctuary')}
-<section class="sec"><div class="wrap"><h2 class="rv">Live Stream</h2>
-  <div class="live-grid rv"><a class="vid" href="#" aria-label="Play the latest service">${img(P.pulpit, 'A speaker preaching from a pulpit', 900, 506)}<span class="play"><i>${ico('play')}</i></span></a>
-    <div class="panel"><h3>Live Stream</h3><p>Join us for Divine Worship every Saturday at 11:00 AM.</p><a class="btn" href="#">Watch Live ${ico('play')}</a><p style="margin:1rem 0 0"><a class="link-arrow" href="#">View on YouTube ${arrow}</a></p></div></div></div></section>
-<section class="sec tint"><div class="wrap"><h2 class="rv">Recent Sermons</h2>
-  <div class="grid g3">${sermons.map(([im, t], i) => `<div class="rv" style="--d:${i * .06}s"><a class="vid" href="#" aria-label="Play ${t}">${img(im, 'Thumbnail for ' + t, 640, 360)}<span class="play"><i>${ico('play')}</i></span></a><div class="vid-meta"><b>${t}</b><span>Speaker TBC · Date TBC</span></div></div>`).join('')}</div>
-  <p style="text-align:center;margin-top:2rem"><a class="btn" href="#">View All Sermons ${arrow}</a></p></div></section>`,
+  desc: 'Watch Willow Grove SDA Church worship live on YouTube and catch up on recent church service recordings.',
+  body: `${hero2('Watch', 'Worship with us, wherever you are.', P.pews, 'The church sanctuary')}
+<section class="sec"><div class="wrap"><span class="eyebrow">Sabbath worship</span><h2>Join Us Online</h2>
+<div class="live-grid"><a class="vid" href="${CHANNEL_URL}/live" aria-label="Open the Willow Grove SDA Church livestream on YouTube"><img src="https://i.ytimg.com/vi/${latestService.id}/hqdefault.jpg" alt="Willow Grove SDA Church service recording" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"><i>▶</i></span></a><div class="panel"><h3>Worship from wherever you are.</h3><p>Join our church family for Divine Worship, Saturdays at 11:15 AM.</p><a class="btn" href="${CHANNEL_URL}/live">Watch Live on YouTube ${ico('yt')}</a><p class="muted-note watch-note">Between services, explore our recent recordings below.</p></div></div></div></section>
+<section class="sec tint" aria-labelledby="sermons-heading"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Be encouraged</span><h2 id="sermons-heading">Recent Church Services</h2><p class="muted">Catch up on worship and the Word from our church family.</p></div><a class="link-arrow" href="${CHANNEL_URL}/streams">View Live Archive ${arrow}</a></div>
+<div class="grid g3" data-sermons>${sermonFeed.videos.map(serviceCard).join('')}</div></div></section>
+<script type="module" src="/assets/js/sermons.js"></script>`,
 });
 
 /* GIVE */
@@ -341,7 +315,7 @@ page('/give/', {
   title: 'Give — Willow Grove SDA Church',
   desc: 'Support the mission of Willow Grove SDA Church with a secure online gift through Adventist Giving.',
   body: `${hero2('Give', 'A cheerful heart. A lasting impact.', P.hands, 'Hands joined together in giving and prayer')}
-<section class="sec"><div class="wrap split rv"><div><p class="lead">Your generosity helps advance the mission of Christ through our church and community.</p><a class="btn" href="${SITE.give}" rel="noopener">Give Online ${arrow}</a><p class="muted-note" style="margin-top:1rem">You’ll complete your gift securely on adventistgiving.org.</p></div>
+<section class="sec"><div class="wrap split rv"><div><p class="lead">Your generosity helps advance the mission of Christ through our church and community.</p><a class="btn" href="${SITE.give}" target="_blank" rel="noopener noreferrer">Give Online<span class="sr"> (opens in a new tab)</span> ${arrow}</a><p class="muted-note" style="margin-top:1rem">You’ll complete your gift securely on adventistgiving.org.</p></div>
   ${img(P.plant, 'A young plant growing in sunlight', 800, 440, { cls: 'pic' })}</div></section>
 <section class="sec tint"><div class="wrap"><h2 class="rv">Where Your Gifts Go</h2>
   <div class="grid g2">${gifts.map(([ic, t, d], i) => `<div class="card gift rv" style="--d:${(i % 2) * .06}s"><span class="ic">${ico(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div></div></section>
@@ -357,7 +331,7 @@ page('/contact/', {
   <div class="rv"><h2>Get in Touch</h2><p class="muted">Have a question, prayer request, or want to learn more? Fill out the form below and we’ll get back to you.</p>
     <form class="form" data-demo><div class="field"><label for="nm">Name</label><input id="nm" required autocomplete="name"></div><div class="field"><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div><div class="field"><label for="ms">Message</label><textarea id="ms" required></textarea></div><button class="btn" type="submit">Send Message</button></form><p class="form-ok" role="status" tabindex="-1">Thank you! We’ll be in touch soon.</p></div>
   <div class="rv" style="--d:.08s"><h2>Our Information</h2>
-    <ul class="info-list"><li><span class="ic">${ico('pin')}</span><div><b>${SITE.street}</b><a href="${SITE.map}" rel="noopener">${SITE.city}</a></div></li><li><span class="ic">${ico('phone')}</span><div><b>Phone</b><a href="tel:${SITE.tel}">${SITE.phone}</a></div></li><li><span class="ic">${ico('cal')}</span><div><b>Worship</b><span>Saturdays at 11:00 AM</span></div></li></ul>
+    <ul class="info-list"><li><span class="ic">${ico('pin')}</span><div><b>${SITE.street}</b><a href="${SITE.map}" rel="noopener">${SITE.city}</a></div></li><li><span class="ic">${ico('phone')}</span><div><b>Phone</b><a href="tel:${SITE.tel}">${SITE.phone}</a></div></li><li><span class="ic">${ico('cal')}</span><div><b>Service Times</b><span>Saturdays<br>Sabbath School · 9:30 AM<br>Divine Worship · 11:15 AM</span></div></li></ul>
     <div class="map" style="margin-top:1.6rem"><iframe title="Map to Willow Grove SDA Church" loading="lazy" src="https://maps.google.com/maps?q=1576%20Fairview%20Ave%2C%20Willow%20Grove%2C%20PA%2019090&z=14&output=embed"></iframe></div>
     <p style="margin-top:1rem"><a class="btn btn--outline" href="${SITE.map}" rel="noopener">View on Google Maps ${arrow}</a></p></div>
 </div></section>`,
@@ -371,6 +345,5 @@ for (const p of pages) {
 }
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${SITE.url}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(out, 'llms.txt'), `# ${SITE.name}\n> A welcoming Seventh-day Adventist church in Willow Grove, PA. Worship Saturdays at 11:00 AM, ${SITE.street}, ${SITE.city}. Phone ${SITE.phone}.\n\n## Pages\n${pages.map(p => `- [${p.title}](${SITE.url}${p.path}): ${p.desc}`).join('\n')}\n`);
-writeFileSync(join(out, 'assets/img/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1E4FD8"/><path d="M32 12v40M20 24h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`);
+writeFileSync(join(out, 'llms.txt'), `# ${SITE.name}\n> A welcoming Seventh-day Adventist church in Willow Grove, PA. Sabbath School Saturdays at 9:30 AM; Divine Worship at 11:15 AM, ${SITE.street}, ${SITE.city}. Phone ${SITE.phone}.\n\n## Pages\n${pages.map(p => `- [${p.title}](${SITE.url}${p.path}): ${p.desc}`).join('\n')}\n`);
 console.log(`Built ${pages.length} pages → dist/`);

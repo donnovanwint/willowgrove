@@ -1,0 +1,233 @@
+[
+  {
+    "id": "5fc70b84-b9c8-42da-a3fe-ee7e75964aa9",
+    "source": "5FC70B84-B9C8-42DA-A3FE-EE7E75964AA9.JPEG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/5fc70b84-b9c8-42da-a3fe-ee7e75964aa9-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/young-adults/5fc70b84-b9c8-42da-a3fe-ee7e75964aa9-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/young-adults/5fc70b84-b9c8-42da-a3fe-ee7e75964aa9-1600.webp",
+        "width": 1600,
+        "height": 2133
+      }
+    ]
+  },
+  {
+    "id": "7ab7ba7a-5847-4724-b2ee-85e6576aee73",
+    "source": "7AB7BA7A-5847-4724-B2EE-85E6576AEE73.JPEG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/7ab7ba7a-5847-4724-b2ee-85e6576aee73-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/7ab7ba7a-5847-4724-b2ee-85e6576aee73-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/7ab7ba7a-5847-4724-b2ee-85e6576aee73-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "9ab7bfa6-f180-42b4-8475-e549d67e7c6d",
+    "source": "9AB7BFA6-F180-42B4-8475-E549D67E7C6D.JPEG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/9ab7bfa6-f180-42b4-8475-e549d67e7c6d-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/9ab7bfa6-f180-42b4-8475-e549d67e7c6d-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/9ab7bfa6-f180-42b4-8475-e549d67e7c6d-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "afb4057f-05ab-4a07-b6fd-2d986c19023a",
+    "source": "AFB4057F-05AB-4A07-B6FD-2D986C19023A.JPEG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/afb4057f-05ab-4a07-b6fd-2d986c19023a-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/young-adults/afb4057f-05ab-4a07-b6fd-2d986c19023a-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/young-adults/afb4057f-05ab-4a07-b6fd-2d986c19023a-1600.webp",
+        "width": 1600,
+        "height": 2133
+      }
+    ]
+  },
+  {
+    "id": "c771fbb0-2f3a-4148-816f-46143ea00674",
+    "source": "C771FBB0-2F3A-4148-816F-46143EA00674.JPEG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/c771fbb0-2f3a-4148-816f-46143ea00674-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/c771fbb0-2f3a-4148-816f-46143ea00674-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/c771fbb0-2f3a-4148-816f-46143ea00674-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_4943",
+    "source": "IMG_4943.HEIC",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_4943-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/img_4943-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/img_4943-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_5136",
+    "source": "IMG_5136.HEIC",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_5136-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/img_5136-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/img_5136-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_5137",
+    "source": "IMG_5137.HEIC",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_5137-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/img_5137-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/img_5137-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_5144",
+    "source": "IMG_5144.HEIC",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_5144-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/img_5144-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/img_5144-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_5145",
+    "source": "IMG_5145.HEIC",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_5145-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/young-adults/img_5145-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/young-adults/img_5145-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "img_9754",
+    "source": "IMG_9754.JPG",
+    "variants": [
+      {
+        "src": "/assets/img/young-adults/img_9754-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/young-adults/img_9754-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/young-adults/img_9754-1600.webp",
+        "width": 1600,
+        "height": 2133
+      }
+    ]
+  }
+]

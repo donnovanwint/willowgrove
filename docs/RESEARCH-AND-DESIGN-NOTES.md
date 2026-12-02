@@ -8,14 +8,14 @@ Snapshots exist from Feb 2025 – Feb 2026 (WordPress, Twenty Twenty-Five defaul
 |---|---|
 | Name | Willow Grove SDA Church |
 | Tagline | "A Community of Faith, Hope, and Love – Growing Together in Christ." |
-| Service | Saturdays @ 11:00 am |
+| Services | Saturdays: Sabbath School at 9:30 AM; Divine Worship at 11:15 AM (owner update, December 2, 2026) |
 | Address | 1576 Fairview Ave, Willow Grove, PA 19090 |
 | Phone | (215) 657-8364 |
 | Nav | Beliefs · History · Pathfinders · Sabbath School · Contact Us |
 | Ministries | Feeding Ministry (Community Services), Prison Ministry (Matt 25 quote), Adventist Giving |
 | Giving | https://adventistgiving.org/donate/ANB4LG |
 | Contact | Form: first name, last name, email, message + embedded Google Map |
-| Logo | Black "W✝G" monogram (cross forms the middle of the W/G) — `assets/img/logo-original.png` |
+| Logo | Updated blue WG church logo — source `Images/logo.PNG`, published `src/assets/img/logo.webp` |
 | Photos | adventist_giving, feeding_ministry, Prison_ministry (not recovered; placeholders used) |
 
 **Old-site problems:** default WP theme, no hero imagery, no visitor path, no events, no sermons, no clear CTA, black-on-white logo with no brand color, "Blog/Authors/Patterns/Themes" template junk in the footer, no social proof, no mobile-first design.
