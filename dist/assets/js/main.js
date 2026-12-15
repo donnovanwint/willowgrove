@@ -31,11 +31,30 @@
     b.setAttribute('aria-pressed', 'true');
   }));
 
-  // Front-end only forms (no backend yet)
-  $$('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = $('.form-ok', f.parentElement) || $('.form-ok', f);
-    if (ok) { ok.classList.add('show'); ok.focus?.(); }
-    f.reset();
+  // Copy email address
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const status = $('.copy-status');
+    const label = btn.textContent;
+    try {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+      } catch {
+        // Fallback for browsers or contexts without async clipboard access.
+        const ta = document.createElement('textarea');
+        ta.value = btn.dataset.copy;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (!ok) throw new Error('copy failed');
+      }
+      btn.textContent = 'Copied!';
+      if (status) status.textContent = 'Email address copied to clipboard.';
+    } catch {
+      if (status) status.textContent = 'Copy didn’t work — please select the address above.';
+    }
+    setTimeout(() => { btn.textContent = label; if (status) status.textContent = ''; }, 2500);
   }));
 })();

@@ -388,13 +388,38 @@ textarea{min-height:140px;resize:vertical}
 /* Transparent circular headshot, shared by About and the pastor's ministry card. */
 .pastor-portrait{display:grid;place-items:center;padding:1rem}
 .pastor-portrait img{inline-size:100%;max-inline-size:420px;block-size:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:var(--shadow)}
-.pastor-feature{align-items:start}
-.pastor-feature>.pastor-portrait{position:sticky;inset-block-start:calc(var(--header-h) + 1rem)}
-.pastor-verse{margin:1.25rem 0 1.5rem;padding-inline-start:1rem;border-inline-start:3px solid var(--royal);font-style:italic}
+.pastor-feature{align-items:center}
+.pastor-feature h3{margin-block-end:.25rem}
+.pastor-feature .pastor-role{margin-block-start:0}
+.pastor-bio{max-block-size:15rem;overflow-y:auto;overscroll-behavior:contain;margin-block:1rem 1.25rem;padding:.25rem 1rem .25rem 0;border-block:1px solid var(--line);font-size:.97rem;line-height:1.6;scrollbar-width:thin;scrollbar-color:var(--royal) transparent}
+.pastor-bio p{margin-block:.85rem 0}
+.pastor-bio:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.pastor-verse{margin:1rem 0 .5rem;padding-inline-start:1rem;border-inline-start:3px solid var(--royal);font-style:italic}
 .pastor-verse p{margin:0}
 .pastor-verse cite{display:block;margin-block-start:.4rem;font-style:normal;font-weight:600}
 .ministry-contact-card>.pastor-portrait{padding:1.5rem;background:var(--tint-2)}
 .ministry-contact-card>.pastor-portrait img{max-inline-size:280px}
-@media(max-width:820px){.pastor-feature>.pastor-portrait{position:static;max-inline-size:360px;inline-size:100%;justify-self:center}}
+@media(max-width:820px){.pastor-bio{max-block-size:18rem}.pastor-feature>.pastor-portrait{max-inline-size:280px;inline-size:100%;justify-self:center}}
 
 .word-home .wrap{padding-inline:0;margin-inline:auto}
+
+/* Email contact card */
+.email-card{display:flex;gap:1rem;align-items:center;padding:1.25rem 1.5rem;margin-block:1.5rem 1.25rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.email-card .ic{flex:none;display:grid;place-items:center;inline-size:3rem;block-size:3rem;border-radius:50%;background:var(--tint-2);color:var(--royal)}
+.email-card .ic svg{inline-size:1.4rem;block-size:1.4rem}
+.email-card b{display:block}
+.email-addr{font-weight:600;color:var(--royal);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.2em}
+.copy-status{min-block-size:1.5rem;margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* Leader headshots (cards and ministry leader card) */
+.leader-photo{display:block;overflow:clip;background:var(--tint-2)}
+.leader-photo img{display:block;inline-size:100%;block-size:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.ministry-contact-card>.leader-photo{display:grid;place-items:center;padding:1.5rem}
+.ministry-contact-card>.leader-photo img{inline-size:100%;max-inline-size:280px;block-size:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 35%;border-radius:50%;box-shadow:var(--shadow)}
+
+/* Small galleries (1-3 photos): keep each photo's natural proportions at a shared height. */
+.ministry-gallery.ministry-gallery--few{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;grid-auto-rows:auto}
+.ministry-gallery--few .gallery-photo,.ministry-gallery--few .gallery-photo:nth-child(n){grid-column:auto;grid-row:auto;block-size:clamp(260px,38vw,460px);flex:0 1 auto}
+.ministry-gallery--few .gallery-photo a{block-size:100%}
+.ministry-gallery--few .gallery-photo img{inline-size:auto;max-inline-size:100%;block-size:100%;object-position:center}
+@media(max-width:600px){.ministry-gallery--few .gallery-photo,.ministry-gallery--few .gallery-photo:nth-child(n){inline-size:100%;block-size:auto}.ministry-gallery--few .gallery-photo img{inline-size:100%;block-size:auto}}

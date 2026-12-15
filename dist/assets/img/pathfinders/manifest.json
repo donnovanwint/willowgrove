@@ -1,0 +1,212 @@
+[
+  {
+    "id": "pathfinders-01-group-on-steps",
+    "source": "pathfinders-01-group-on-steps.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-01-group-on-steps-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-01-group-on-steps-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-01-group-on-steps-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-02-standing-in-worship",
+    "source": "pathfinders-02-standing-in-worship.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-02-standing-in-worship-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-02-standing-in-worship-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-02-standing-in-worship-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-03-master-guide-and-pathfinders",
+    "source": "pathfinders-03-master-guide-and-pathfinders.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-03-master-guide-and-pathfinders-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-03-master-guide-and-pathfinders-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-03-master-guide-and-pathfinders-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-04-captain-at-microphone",
+    "source": "pathfinders-04-captain-at-microphone.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-04-captain-at-microphone-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-04-captain-at-microphone-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-04-captain-at-microphone-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-05-pathfinder-with-red-cord",
+    "source": "pathfinders-05-pathfinder-with-red-cord.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-05-pathfinder-with-red-cord-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-05-pathfinder-with-red-cord-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-05-pathfinder-with-red-cord-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-06-guide-at-microphone",
+    "source": "pathfinders-06-guide-at-microphone.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-06-guide-at-microphone-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-06-guide-at-microphone-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-06-guide-at-microphone-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-07-sash-ceremony",
+    "source": "pathfinders-07-sash-ceremony.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-07-sash-ceremony-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-07-sash-ceremony-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-07-sash-ceremony-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-08-march-in-ponchos",
+    "source": "pathfinders-08-march-in-ponchos.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-08-march-in-ponchos-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-08-march-in-ponchos-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-08-march-in-ponchos-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-09-conference-banner",
+    "source": "pathfinders-09-conference-banner.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-09-conference-banner-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-09-conference-banner-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-09-conference-banner-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "pathfinders-10-evening-gathering",
+    "source": "pathfinders-10-evening-gathering.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/pathfinders/pathfinders-10-evening-gathering-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-10-evening-gathering-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/pathfinders/pathfinders-10-evening-gathering-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  }
+]

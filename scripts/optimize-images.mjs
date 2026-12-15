@@ -58,7 +58,7 @@ try {
   await sharp(logo).resize({ width: 800 }).webp({ lossless: true }).toFile(join(outputDir, 'logo.webp'));
   const white = await sharp(logo).linear([0, 0, 0, 1], [255, 255, 255, 0]).webp({ lossless: true }).toBuffer();
   await writeFile(join(outputDir, 'logo-white.webp'), white);
-  const mark = await sharp(cleaned).extract({ left: 174, top: 0, width: 95, height: 120 }).trim().resize({ height: 512 }).png().toBuffer();
+  const mark = await sharp(logo).extract({ left: 610, top: 0, width: 520, height: 600 }).trim().resize({ height: 512 }).png().toBuffer();
   await writeFile(join(outputDir, 'logo-mark.png'), mark);
   for (const size of [32, 48, 180]) {
     await sharp(mark).resize({ width: Math.round(size * .72), height: Math.round(size * .8), fit: 'inside' }).extend({ top: Math.round(size * .1), bottom: Math.round(size * .1), left: Math.round(size * .1), right: Math.round(size * .1), background: '#fff' }).resize(size, size, { fit: 'contain', background: '#fff' }).flatten({ background: '#fff' }).png().toFile(join(outputDir, `favicon-${size}.png`));

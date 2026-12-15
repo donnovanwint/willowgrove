@@ -1,0 +1,23 @@
+[
+  {
+    "id": "community-service-01-service-team-on-steps",
+    "source": "community-service-01-service-team-on-steps.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/community-service/community-service-01-service-team-on-steps-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/community-service/community-service-01-service-team-on-steps-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/community-service/community-service-01-service-team-on-steps-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  }
+]

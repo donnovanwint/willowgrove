@@ -1,0 +1,23 @@
+[
+  {
+    "id": "church-life-01-pulpit",
+    "source": "church-life-01-pulpit.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/church-life/church-life-01-pulpit-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/church-life/church-life-01-pulpit-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/church-life/church-life-01-pulpit-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  }
+]

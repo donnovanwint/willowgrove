@@ -1,0 +1,23 @@
+[
+  {
+    "id": "womens-ministries-01-game-in-the-park",
+    "source": "womens-ministries-01-game-in-the-park.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/womens-ministries/womens-ministries-01-game-in-the-park-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/womens-ministries/womens-ministries-01-game-in-the-park-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/womens-ministries/womens-ministries-01-game-in-the-park-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  }
+]

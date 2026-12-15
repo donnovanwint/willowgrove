@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sabbath-school-01-volcano-experiment",
+    "source": "sabbath-school-01-volcano-experiment.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-01-volcano-experiment-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-01-volcano-experiment-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-01-volcano-experiment-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "sabbath-school-02-gathered-around-volcano",
+    "source": "sabbath-school-02-gathered-around-volcano.jpg",
+    "variants": [
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-02-gathered-around-volcano-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-02-gathered-around-volcano-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/sabbath-school/sabbath-school-02-gathered-around-volcano-1600.webp",
+        "width": 1500,
+        "height": 2000
+      }
+    ]
+  }
+]
