@@ -315,7 +315,7 @@ textarea{min-height:140px;resize:vertical}
 /* Church artwork and shared ministry/leadership templates */
 .logo-full{inline-size:124px;block-size:70px;object-fit:contain}
 .site-footer .logo-full{inline-size:180px;block-size:auto}
-.site-footer.dark .logo-full{content:url('/assets/img/logo-white.webp')}
+
 .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mcard img{aspect-ratio:4/3;object-fit:cover}
 .ministry-leader{font-weight:600;color:var(--navy)!important}

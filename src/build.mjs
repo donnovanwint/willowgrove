@@ -101,7 +101,7 @@ const pic = (gallery, id, opts) => localImg(allGalleries[gallery].find(p => p.id
 const band = (gallery, id, pos = '50% 40%', eager = false) => pic(gallery, id, { sizes: '100vw', alt: '', pos, eager });
 const noPhoto = (w, h, cls = '') => `<img src="/assets/img/ministry-placeholder.svg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}>`;
 const ministryCover = (m, w, h) => m.id === 'young-adults' ? youngAdultCover() : m.id === 'pathfinders' ? pathfinderCover() : m.id === 'sabbath-school' ? sabbathSchoolCover() : m.id === 'womens-ministries' ? womensCover() : m.id === 'community-service' ? communityCover() : `<img src="/assets/img/ministry-placeholder.svg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
-const portrait = () => `<div class="portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 320 320" fill="none"><circle cx="160" cy="109" r="49" fill="currentColor"/><path d="M46 300v-28c0-62 51-102 114-102s114 40 114 102v28" fill="currentColor"/></svg><img src="/assets/img/logo.webp" alt="" width="800" height="534" loading="lazy"></div>`;
+const portrait = () => `<div class="portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 320 320" fill="none"><circle cx="160" cy="109" r="49" fill="currentColor"/><path d="M46 300v-28c0-62 51-102 114-102s114 40 114 102v28" fill="currentColor"/></svg><img src="/assets/img/logo-248.webp" alt="" width="248" height="166" loading="lazy"></div>`;
 // Headshots for leaders who have supplied a photo; everyone else keeps the placeholder.
 const leaderPhotos = { 'Elaine Williams': { file: 'elaine-williams', alt: 'Sis. Elaine Williams, Pathfinder Leader and Master Guide, speaking at the pulpit in her Pathfinder uniform and blue beret' } };
 const leaderPortrait = name => {
@@ -111,7 +111,7 @@ const leaderPortrait = name => {
 const pastorPortrait = () => `<div class="pastor-portrait"><img src="/assets/img/pastor-marleena-640.webp" srcset="/assets/img/pastor-marleena-320.webp 320w, /assets/img/pastor-marleena-640.webp 640w, /assets/img/pastor-marleena-960.webp 960w" sizes="(max-width: 820px) 80vw, 420px" width="960" height="960" alt="Portrait of Pastor Dr. Marleena Debrough smiling" loading="lazy" decoding="async"></div>`;
 const leaderCards = () => leaders.filter(leader => leader.name !== 'Pastor Marleena').map(({ name, role, ministry }, i) => `<figure class="lead-card rv" style="--d:${i * .03}s">${leaderPortrait(name)}<figcaption><b>${name}</b><span>${role}</span>${ministry ? `<a href="/ministries/${ministry}/">Explore ministry <span class="sr">led by ${name}</span> →</a>` : ''}</figcaption></figure>`).join('');
 
-const logo = () => `<a class="logo" href="/" aria-label="Willow Grove SDA Church home"><img class="logo-full" src="/assets/img/logo.webp" width="800" height="534" alt="Willow Grove SDA Church"></a>`;
+const logo = (white = false) => `<a class="logo" href="/" aria-label="Willow Grove SDA Church home"><img class="logo-full" src="/assets/img/${white ? 'logo-white-360' : 'logo-248'}.webp" width="${white ? 360 : 248}" height="${white ? 240 : 166}" alt="Willow Grove SDA Church"></a>`;
 const header = cur => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
@@ -136,7 +136,7 @@ const footer = () => `
 const footerDark = () => `
 <footer class="site-footer dark"><div class="wrap">
   <div class="fd-grid">
-    <div>${logo()}</div>
+    <div>${logo(true)}</div>
     <div><b>Visit</b><p>${SITE.street}<br>${SITE.city}<br><a href="tel:${SITE.tel}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
     <div><b>Worship</b><p>Saturdays<br>Sabbath School · 9:30 AM<br>Divine Worship · 11:15 AM</p></div>
     <div><b>Follow Us</b><div class="social"><a href="${SITE.facebook}" aria-label="Facebook">${ico('fb')}</a><a href="${CHANNEL_URL}" aria-label="YouTube">${ico('yt')}</a></div></div>
