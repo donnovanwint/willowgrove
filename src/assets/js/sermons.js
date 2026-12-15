@@ -13,5 +13,14 @@ if (grid) {
       const cards = data.videos.slice(0, 9).map(serviceCard).filter(Boolean);
       // Keep saved cards if the endpoint is unavailable, invalid, or empty.
       if (cards.length && !grid.contains(document.activeElement)) grid.innerHTML = cards.join('');
+      // Point the main Watch button and thumbnail at the newest service, or the live stream while it is on.
+      const latest = data.videos.find(v => /^[\w-]{11}$/.test(v.id || '') && v.title === title);
+      if (latest) {
+        document.querySelectorAll('[data-latest-link]').forEach(a => { a.href = `https://www.youtube.com/watch?v=${latest.id}`; });
+        const thumb = document.querySelector('[data-latest-thumb]');
+        if (thumb) thumb.src = `https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg`;
+        const label = document.querySelector('[data-latest-label]');
+        if (label) label.textContent = latest.live ? 'Watch Live Now' : 'Watch the Latest Service';
+      }
     }).catch(() => {});
 }

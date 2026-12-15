@@ -1,7 +1,39 @@
 {
   "channel": "https://www.youtube.com/@willowgrove3094",
-  "fetchedAt": "2026-12-02T16:14:18.427Z",
+  "fetchedAt": "2026-12-15T20:28:48.754Z",
   "videos": [
+    {
+      "id": "oXSdZYNWhC4",
+      "title": "Willow Grove SDA Church Service",
+      "duration": "2:28:53",
+      "live": false,
+      "url": "https://www.youtube.com/watch?v=oXSdZYNWhC4",
+      "thumbnail": "https://i.ytimg.com/vi/oXSdZYNWhC4/hqdefault.jpg"
+    },
+    {
+      "id": "Yjx7NbZ2dM8",
+      "title": "Willow Grove SDA Church Service",
+      "duration": "1:01:38",
+      "live": false,
+      "url": "https://www.youtube.com/watch?v=Yjx7NbZ2dM8",
+      "thumbnail": "https://i.ytimg.com/vi/Yjx7NbZ2dM8/hqdefault.jpg"
+    },
+    {
+      "id": "xKcVIXwV_4s",
+      "title": "Willow Grove SDA Church Service",
+      "duration": "2:17:37",
+      "live": false,
+      "url": "https://www.youtube.com/watch?v=xKcVIXwV_4s",
+      "thumbnail": "https://i.ytimg.com/vi/xKcVIXwV_4s/hqdefault.jpg"
+    },
+    {
+      "id": "zMhkjj9ntvg",
+      "title": "Willow Grove SDA Church Service",
+      "duration": "54:22",
+      "live": false,
+      "url": "https://www.youtube.com/watch?v=zMhkjj9ntvg",
+      "thumbnail": "https://i.ytimg.com/vi/zMhkjj9ntvg/hqdefault.jpg"
+    },
     {
       "id": "69mSUTm3oas",
       "title": "Willow Grove SDA Church Service",
@@ -41,38 +73,6 @@
       "live": false,
       "url": "https://www.youtube.com/watch?v=Gft6-o-CiHU",
       "thumbnail": "https://i.ytimg.com/vi/Gft6-o-CiHU/hqdefault.jpg"
-    },
-    {
-      "id": "TvAiOtRaYA4",
-      "title": "Willow Grove SDA Church Service",
-      "duration": "58:26",
-      "live": false,
-      "url": "https://www.youtube.com/watch?v=TvAiOtRaYA4",
-      "thumbnail": "https://i.ytimg.com/vi/TvAiOtRaYA4/hqdefault.jpg"
-    },
-    {
-      "id": "ULUiy47LPOo",
-      "title": "Willow Grove SDA Church Service",
-      "duration": "1:33:21",
-      "live": false,
-      "url": "https://www.youtube.com/watch?v=ULUiy47LPOo",
-      "thumbnail": "https://i.ytimg.com/vi/ULUiy47LPOo/hqdefault.jpg"
-    },
-    {
-      "id": "IzSww_WPdGg",
-      "title": "Willow Grove SDA Church Service",
-      "duration": "57:43",
-      "live": false,
-      "url": "https://www.youtube.com/watch?v=IzSww_WPdGg",
-      "thumbnail": "https://i.ytimg.com/vi/IzSww_WPdGg/hqdefault.jpg"
-    },
-    {
-      "id": "BttlkA2sKh4",
-      "title": "Willow Grove SDA Church Service",
-      "duration": "1:38:04",
-      "live": false,
-      "url": "https://www.youtube.com/watch?v=BttlkA2sKh4",
-      "thumbnail": "https://i.ytimg.com/vi/BttlkA2sKh4/hqdefault.jpg"
     }
   ]
 }
